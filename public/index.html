@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Organico Clinique Booking</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <!-- Auth Screen -->
+    <div id="authScreen" class="screen active">
+      <header>
+        <h1>The Organico Clinique</h1>
+        <p>Appointments & Services</p>
+      </header>
+
+      <div id="authTabs">
+        <button class="tab-btn active" data-tab="login">Login</button>
+        <button class="tab-btn" data-tab="register">Register</button>
+      </div>
+
+      <!-- Login Tab -->
+      <section id="loginTab" class="tab-content active">
+        <h2>Login to Your Account</h2>
+        <form id="loginForm">
+          <label>Email<input required id="loginEmail" type="email" placeholder="theorganicoclinique@gmail.com" /></label>
+          <label>Password<input required id="loginPassword" type="password" /></label>
+          <button type="submit">Login</button>
+        </form>
+        <div id="loginMessage" class="message"></div>
+      </section>
+
+      <!-- Register Tab -->
+      <section id="registerTab" class="tab-content">
+        <h2>Create New Account</h2>
+        <form id="registerForm">
+          <label>Full Name<input required id="registerName" type="text" /></label>
+          <label>Email<input required id="registerEmail" type="email" /></label>
+          <label>Password<input required id="registerPassword" type="password" /></label>
+          <label>Confirm Password<input required id="registerPasswordConfirm" type="password" /></label>
+          <button type="submit">Register</button>
+        </form>
+        <div id="registerMessage" class="message"></div>
+      </section>
+    </div>
+
+    <!-- Booking Screen (hidden until logged in) -->
+    <div id="bookingScreen" class="screen">
+      <header>
+        <h1>The Organico Clinique</h1>
+        <p>Where Beauty Meets Science</p>
+        <div id="userInfo"></div>
+        <button id="logoutBtn" class="logout-btn">Logout</button>
+      </header>
+
+      <section id="status">Loading status...</section>
+
+      <section>
+        <h2>Book a Service</h2>
+        <form id="bookingForm">
+          <label>Client Name<input required id="clientName" type="text" /></label>
+          <label>Phone<input required id="phone" type="tel" /></label>
+          <label>Service<select id="serviceSelect" required></select></label>
+          <label>Extras<div id="extrasContainer"></div></label>
+          <label>Date<input required id="date" type="date" /></label>
+          <button type="button" id="loadSlotsBtn">Load available slots</button>
+          <label>Time slot<select required id="slotSelect"></select></label>
+          <button type="submit">Book Appointment</button>
+        </form>
+        <div id="message" class="message"></div>
+      </section>
+
+      <section>
+        <h2>My Bookings</h2>
+        <ul id="bookingsList"></ul>
+      </section>
+
+      <section>
+        <h2>Service Pricing</h2>
+        <div id="pricingList"></div>
+      </section>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
